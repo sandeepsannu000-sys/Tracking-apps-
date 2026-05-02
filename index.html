@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#faf7f2;
+  --ivory:#f5f0e8;
+  --card:#ffffff;
+  --card2:#fefcf8;
+  --saffron:#e8820c;
+  --saffron2:#f59e0b;
+  --saffronL:#fff3dc;
+  --navy:#1a2540;
+  --navyM:#2d3f6b;
+  --indigo:#4f5fa8;
+  --green:#0d9c6e;
+  --greenL:#dcf5ec;
+  --red:#d93025;
+  --redL:#fde8e6;
+  --blue:#1e6ef5;
+  --blueL:#e8f0fe;
+  --purple:#7c3aed;
+  --purpleL:#f5f0ff;
+  --text:#1a2540;
+  --text2:#4a5568;
+  --text3:#8896ab;
+  --border:#e8e2d8;
+  --borderL:#f0ebe2;
+  --shadow:0 2px 12px rgba(26,37,64,0.08);
+  --shadowM:0 4px 24px rgba(26,37,64,0.12);
+  --shadowL:0 8px 40px rgba(26,37,64,0.16);
+}
+
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;font-size:13px;}
+
+/* TOPBAR */
+.topbar{
+  background:var(--navy);
+  padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 20px rgba(26,37,64,0.3);
+  position:sticky;top:0;z-index:100;
+}
+.logo{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#fff;letter-spacing:0.3px;}
+.logo span{color:var(--saffron2);}
+.topbar-right{display:flex;gap:10px;align-items:center;}
+.clock-badge{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--saffron2);background:rgba(245,158,11,0.15);padding:4px 10px;border-radius:8px;border:1px solid rgba(245,158,11,0.3);}
+.date-badge{font-size:10px;color:rgba(255,255,255,0.6);font-family:'JetBrains Mono',monospace;}
+
+/* TAB BARS */
+.tabbar{background:var(--card);border-bottom:2px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);box-shadow:var(--shadow);}
+.tabbar2{background:var(--card);display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--border);}
+.tb{
+  padding:10px 4px;font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer;
+  border:none;background:transparent;color:var(--text3);
+  border-bottom:3px solid transparent;margin-bottom:-2px;
+  transition:all 0.2s;font-family:'DM Sans',sans-serif;text-align:center;letter-spacing:0.2px;
+}
+.tb.active{color:var(--saffron);border-bottom-color:var(--saffron);background:var(--saffronL);}
+.tb:hover:not(.active){color:var(--navy);background:var(--ivory);}
+
+/* MAIN */
+.main{padding:14px 14px 30px;max-width:960px;margin:0 auto;}
+.section{display:none;animation:fadeIn 0.25s ease;}.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+/* REMINDER */
+.reminder{
+  background:linear-gradient(135deg,#fff8e6,#fff3d4);
+  border:1px solid var(--saffron2);border-radius:12px;
+  padding:10px 14px;margin-bottom:14px;display:none;align-items:center;gap:10px;
+  box-shadow:0 2px 12px rgba(232,130,12,0.15);
+}
+.reminder.show{display:flex;}
+.rem-text{flex:1;font-size:12px;line-height:1.5;color:var(--navy);}
+.rem-text strong{color:var(--saffron);}
+.rem-dismiss{background:var(--saffron);color:#fff;border:none;border-radius:7px;padding:4px 12px;font-size:11px;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif;}
+
+/* CARD */
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:16px;margin-bottom:14px;box-shadow:var(--shadow);
+  transition:box-shadow 0.2s;
+}
+.card:hover{box-shadow:var(--shadowM);}
+.ctitle{
+  font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--navy);
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;letter-spacing:0.2px;
+}
+.ctitle-bar{width:3px;height:14px;background:linear-gradient(to bottom,var(--saffron),var(--saffron2));border-radius:2px;flex-shrink:0;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:12px 10px;text-align:center;box-shadow:var(--shadow);
+  transition:transform 0.2s,box-shadow 0.2s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0;}
+.stat-card.gold::before{background:linear-gradient(90deg,var(--saffron),var(--saffron2));}
+.stat-card.grn::before{background:linear-gradient(90deg,#0d9c6e,#10b981);}
+.stat-card.blu::before{background:linear-gradient(90deg,#1e6ef5,#4f5fa8);}
+.stat-card.pur::before{background:linear-gradient(90deg,#7c3aed,#a78bfa);}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadowM);}
+.stat-num{font-size:22px;font-weight:700;font-family:'JetBrains Mono',monospace;margin-top:2px;}
+.stat-lbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;font-weight:600;margin-top:3px;}
+
+/* PROGRESS */
+.prog-wrap{margin-bottom:14px;}
+.prog-bar{height:8px;background:var(--ivory);border-radius:20px;overflow:hidden;border:1px solid var(--border);}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--saffron),var(--saffron2),#f97316);border-radius:20px;transition:width 0.5s cubic-bezier(.4,0,.2,1);position:relative;}
+.prog-fill::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:shimmer 2s infinite;}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(200%);}}
+.prog-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:5px;font-weight:500;}
+
+/* MOOD */
+.mood-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.mbtn{
+  padding:6px 13px;border-radius:20px;font-size:11px;cursor:pointer;
+  border:1.5px solid var(--border);background:var(--card);color:var(--text2);
+  transition:all 0.2s;font-family:'DM Sans',sans-serif;font-weight:500;box-shadow:var(--shadow);
+}
+.mbtn.sel{border-color:var(--saffron);color:var(--saffron);background:var(--saffronL);font-weight:700;}
+.mbtn:hover:not(.sel){border-color:var(--saffron2);color:var(--navy);background:var(--ivory);}
+
+/* SCHEDULE */
+.sch-item{
+  display:flex;gap:10px;padding:10px 12px;border-radius:12px;
+  border:1.5px solid var(--border);background:var(--card);align-items:flex-start;
+  transition:all 0.2s;margin-bottom:6px;cursor:pointer;
+}
+.sch-item:hover{border-color:var(--saffron2);background:var(--saffronL);transform:translateX(2px);}
+.sch-item.done{background:var(--greenL);border-color:#86efac;}
+.sch-item.done .tname{color:var(--green);}
+.sch-item.now{background:linear-gradient(135deg,#fff8e6,#fff3d4);border-color:var(--saffron);border-width:2px;box-shadow:0 2px 12px rgba(232,130,12,0.15);}
+.chkb{
+  width:22px;height:22px;border-radius:50%;border:2px solid var(--border);background:transparent;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all 0.2s;font-size:11px;color:transparent;font-family:'DM Sans',sans-serif;
+}
+.chkb.done{background:var(--green);border-color:var(--green);color:#fff;}
+.tcol{min-width:90px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);padding-top:3px;font-weight:500;line-height:1.4;}
+.tinfo{flex:1;}
+.tname{font-size:12px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.tdesc{font-size:10px;color:var(--text2);line-height:1.4;}
+.ttag{display:inline-block;font-size:9px;padding:2px 8px;border-radius:10px;font-weight:700;margin-top:3px;letter-spacing:0.3px;}
+.tag-wake{background:#fff3dc;color:#b45309;}
+.tag-morning{background:#fef9c3;color:#92400e;}
+.tag-fresh{background:#e0f2fe;color:#0369a1;}
+.tag-premarket{background:#e8f0fe;color:#1e6ef5;}
+.tag-trading{background:#ede9fe;color:#6d28d9;}
+.tag-swing{background:#fdf4ff;color:#9333ea;}
+.tag-free{background:#dcf5ec;color:#065f46;}
+.tag-backtest{background:#fee2e2;color:#991b1b;}
+.tag-learning{background:#e0f2fe;color:#0c4a6e;}
+.tag-farm{background:#ecfccb;color:#3f6212;}
+.tag-dinner{background:#fdf2f8;color:#9d174d;}
+.tag-journal{background:#fef3c7;color:#92400e;}
+.tag-book{background:#dcfce7;color:#14532d;}
+.tag-sleep{background:#f1f5f9;color:#475569;}
+.now-pill{font-size:9px;background:var(--saffron);color:#fff;padding:2px 8px;border-radius:20px;font-weight:700;margin-left:auto;flex-shrink:0;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.7;}}
+
+/* PRAYER BOX */
+.prayer-box{
+  background:linear-gradient(135deg,#fff8e6,#fffbf0);
+  border:1px solid #fde68a;border-radius:16px;padding:16px;text-align:center;margin-bottom:14px;
+  box-shadow:0 4px 20px rgba(232,130,12,0.1);
+}
+.prayer-om{font-size:32px;margin-bottom:8px;}
+.prayer-text{font-size:11px;color:var(--text2);line-height:1.8;}
+.prayer-mantra{font-size:11px;color:var(--saffron);margin-top:8px;font-style:italic;font-weight:600;font-family:'Playfair Display',serif;}
+
+/* AI CHAT */
+.chatbox{
+  background:var(--ivory);border:1px solid var(--border);border-radius:12px;
+  padding:10px;margin-bottom:10px;min-height:160px;max-height:260px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:8px;
+}
+.msg{display:flex;gap:8px;align-items:flex-start;}.msg.u{flex-direction:row-reverse;}
+.ava{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
+.ava.ai{background:var(--navy);color:var(--saffron2);}
+.ava.u{background:var(--indigo);color:#fff;}
+.bubble{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-size:12px;line-height:1.6;max-width:85%;color:var(--text);}
+.msg.u .bubble{background:var(--blueL);border-color:#bfdbfe;}
+.irow{display:flex;gap:8px;}
+.ainput{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:9px 13px;font-size:12px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;}
+.ainput:focus{border-color:var(--saffron);}
+.abtn{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;}
+.abtn:hover{background:var(--navyM);}
+.abtn:disabled{opacity:0.5;}
+.typing-dot{display:inline-block;width:5px;height:5px;background:var(--text3);border-radius:50%;margin:0 2px;animation:bop 1.2s infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes bop{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-4px);}}
+
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.qcard{
+  background:var(--card);border:1.5px solid var(--border);border-radius:12px;
+  padding:12px 8px;text-align:center;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow);
+}
+.qcard:hover{border-color:var(--saffron);background:var(--saffronL);transform:translateY(-2px);box-shadow:var(--shadowM);}
+.qicon{font-size:20px;margin-bottom:5px;}.qlbl{font-size:10px;font-weight:600;color:var(--text2);}
+
+/* VWAP BOX */
+.vwap-box{
+  background:linear-gradient(135deg,var(--blueL),var(--purpleL));
+  border:1px solid #c7d2fe;border-radius:14px;padding:14px;margin-bottom:14px;
+}
+.vwap-title{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:8px;}
+.vr{display:flex;gap:7px;align-items:flex-start;margin-bottom:5px;font-size:11px;color:var(--navy);}
+.vdot{width:6px;height:6px;border-radius:50%;background:var(--indigo);flex-shrink:0;margin-top:4px;}
+
+/* FORMS */
+.fgrp{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;}
+.flbl{font-size:10px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:0.6px;}
+.finput,.fselect{
+  background:var(--card);border:1.5px solid var(--border);border-radius:9px;
+  padding:8px 11px;font-size:12px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;width:100%;
+  transition:border-color 0.2s;
+}
+.finput:focus,.fselect:focus{border-color:var(--saffron);box-shadow:0 0 0 3px rgba(232,130,12,0.1);}
+.ftextarea{
+  background:var(--card);border:1.5px solid var(--border);border-radius:9px;
+  padding:8px 11px;font-size:12px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;width:100%;resize:vertical;min-height:50px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.form-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.section-div{
+  font-size:10px;font-weight:700;color:var(--indigo);text-transform:uppercase;letter-spacing:1px;
+  margin:12px 0 8px;padding:6px 10px;background:var(--blueL);border-radius:7px;
+  border-left:3px solid var(--indigo);
+}
+
+/* CHECKLIST */
+.chklist-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.chk-item{display:flex;align-items:center;gap:5px;font-size:11px;cursor:pointer;font-weight:500;}
+.chk-item input{cursor:pointer;accent-color:var(--saffron);}
+
+/* PNL PILL */
+.pnl-pill{
+  display:flex;gap:0;align-items:stretch;
+  border-radius:12px;overflow:hidden;border:1.5px solid var(--border);
+  margin:8px 0;box-shadow:var(--shadow);
+}
+.pnl-pill.profit{border-color:#86efac;background:linear-gradient(135deg,#f0fdf4,#dcfce7);}
+.pnl-pill.loss{border-color:#fca5a5;background:linear-gradient(135deg,#fff1f2,#fee2e2);}
+.pnl-seg{flex:1;padding:8px 10px;text-align:center;border-right:1px solid var(--border);}
+.pnl-seg:last-child{border-right:none;}
+.pnl-seg-val{font-size:14px;font-weight:700;font-family:'JetBrains Mono',monospace;}
+.pnl-seg-lbl{font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:1px;}
+
+/* SESSION SUMMARY */
+.sum-bar{
+  background:linear-gradient(135deg,var(--navy),var(--navyM));
+  border-radius:14px;padding:14px;margin:12px 0;color:#fff;
+}
+.sum-title{font-family:'Playfair Display',serif;font-size:13px;color:rgba(255,255,255,0.8);margin-bottom:10px;}
+.sum-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.sum-stat{text-align:center;}
+.sum-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;}
+.sum-lbl{font-size:9px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px;font-weight:600;}
+
+/* TRADE ROW */
+.trade-row-card{
+  background:var(--card2);border:1.5px solid var(--border);border-radius:14px;
+  margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow 0.2s;
+}
+.trade-row-card:hover{box-shadow:var(--shadowM);}
+.tr-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;background:linear-gradient(135deg,var(--navy),var(--navyM));color:#fff;
+}
+.tr-head-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--saffron2);}
+.tr-body{padding:12px 14px;}
+
+/* ADD TRADE BTN */
+.add-trade-btn{
+  width:100%;background:transparent;border:2px dashed var(--saffron);
+  border-radius:12px;padding:10px;font-size:12px;font-weight:600;color:var(--saffron);
+  cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;margin-top:4px;
+}
+.add-trade-btn:hover{background:var(--saffronL);}
+
+/* BUTTONS */
+.btn-primary{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;box-shadow:var(--shadow);}
+.btn-primary:hover{background:var(--navyM);box-shadow:var(--shadowM);}
+.btn-saffron{background:linear-gradient(135deg,var(--saffron),var(--saffron2));color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;box-shadow:0 4px 14px rgba(232,130,12,0.3);}
+.btn-saffron:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,130,12,0.4);}
+.btn-ghost{background:var(--ivory);border:1.5px solid var(--border);border-radius:10px;padding:10px 16px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text2);transition:all 0.2s;}
+.btn-ghost:hover{background:var(--cream);border-color:var(--text3);}
+.btn-sm{font-size:10px;padding:4px 10px;border-radius:7px;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif;transition:all 0.2s;border:1px solid;}
+.btn-sm-edit{background:var(--blueL);color:var(--blue);border-color:#bfdbfe;}
+.btn-sm-edit:hover{background:var(--blue);color:#fff;}
+.btn-sm-edit:disabled{opacity:0.4;cursor:not-allowed;}
+.btn-sm-del{background:var(--redL);color:var(--red);border-color:#fca5a5;}
+.btn-sm-del:hover{background:var(--red);color:#fff;}
+.badge-edited{font-size:9px;padding:2px 7px;border-radius:10px;background:#fef9c3;color:#92400e;border:1px solid #fde68a;font-weight:700;}
+
+/* SESSION CARD */
+.session-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:16px;
+  margin-bottom:16px;box-shadow:var(--shadow);overflow:hidden;transition:box-shadow 0.2s;
+}
+.session-card:hover{box-shadow:var(--shadowM);}
+.sc-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:12px 16px;border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg,var(--ivory),var(--cream));
+}
+.sc-date{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--navy);}
+.sc-meta{font-size:10px;color:var(--text2);margin-top:2px;}
+.sc-pnl{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;}
+.sc-trades-wrap{padding:10px 14px;}
+.sc-tr-row{
+  display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;
+  margin-bottom:5px;background:var(--ivory);border:1px solid var(--border);flex-wrap:wrap;
+}
+.sc-tr-num{font-size:10px;font-weight:700;color:var(--text3);min-width:22px;font-family:'JetBrains Mono',monospace;}
+.sc-tr-info{flex:1;min-width:120px;}
+.sc-tr-name{font-size:11px;font-weight:700;color:var(--navy);}
+.sc-tr-sub{font-size:10px;color:var(--text2);}
+.sc-tr-pnl{font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:right;}
+.win{color:var(--green);}.loss{color:var(--red);}.be{color:var(--saffron);}
+.res-pill{font-size:9px;padding:2px 7px;border-radius:10px;font-weight:700;}
+.res-win{background:var(--greenL);color:var(--green);}
+.res-loss{background:var(--redL);color:var(--red);}
+.res-be{background:var(--saffronL);color:var(--saffron);}
+.exp-btn{font-size:10px;color:var(--indigo);cursor:pointer;text-decoration:underline;padding:4px 12px;display:inline-block;}
+.sc-detail{display:none;padding:12px 16px;background:var(--ivory);border-top:1px solid var(--border);}
+.sc-detail.open{display:block;}
+
+/* FILTER ROW */
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center;}
+.fbtn{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--card);color:var(--text2);transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.fbtn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.fbtn:hover:not(.active){border-color:var(--saffron2);color:var(--navy);}
+
+/* HISTORY SEARCH */
+.hist-search-bar{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;
+  background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;
+  box-shadow:var(--shadow);
+}
+.hist-search-bar .finput{flex:1;min-width:100px;}
+.hist-search-bar select{min-width:100px;}
+.search-btn{background:var(--saffron);color:#fff;border:none;border-radius:9px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;white-space:nowrap;}
+.search-btn:hover{background:var(--saffron2);}
+.clear-btn{background:var(--ivory);border:1.5px solid var(--border);border-radius:9px;padding:8px 12px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text2);}
+
+/* HISTORY SECTION */
+.hist-section{margin-bottom:20px;}
+.hist-sec-hdr{
+  font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--navy);
+  margin-bottom:10px;padding:8px 14px;
+  background:linear-gradient(135deg,var(--ivory),var(--cream));
+  border-radius:10px;border-left:4px solid var(--saffron);
+  border:1px solid var(--border);box-shadow:var(--shadow);
+}
+.hist-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:12px;
+  padding:10px 14px;margin-bottom:8px;box-shadow:var(--shadow);
+  transition:all 0.2s;cursor:default;
+}
+.hist-card:hover{box-shadow:var(--shadowM);border-color:var(--saffron2);}
+.hist-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.hist-date{font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--navy);}
+
+/* ENERGY */
+.energy-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.energy-card{background:var(--ivory);border:1.5px solid var(--border);border-radius:12px;padding:12px;}
+.energy-title{font-size:11px;font-weight:700;color:var(--text2);margin-bottom:8px;}
+.slider-wrap{display:flex;align-items:center;gap:10px;}
+.slider{flex:1;-webkit-appearance:none;height:6px;border-radius:10px;background:var(--border);outline:none;}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--saffron2));cursor:pointer;border:2px solid #fff;box-shadow:0 2px 8px rgba(232,130,12,0.3);}
+.slider-val{font-size:14px;font-weight:700;color:var(--saffron);min-width:22px;text-align:right;font-family:'JetBrains Mono',monospace;}
+.energy-save-btn{background:linear-gradient(135deg,var(--saffron),var(--saffron2));color:#fff;border:none;border-radius:10px;padding:9px;font-size:12px;font-weight:600;cursor:pointer;width:100%;margin-top:4px;box-shadow:0 4px 14px rgba(232,130,12,0.3);transition:all 0.2s;}
+.energy-save-btn:hover{transform:translateY(-1px);}
+.ehist-item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--ivory);border-radius:9px;margin-bottom:5px;font-size:11px;border:1px solid var(--border);flex-wrap:wrap;gap:6px;}
+.ehist-v{padding:2px 8px;border-radius:8px;font-weight:700;font-size:10px;}
+.ehist-edit{font-size:10px;padding:3px 9px;border-radius:7px;background:var(--blueL);color:var(--blue);border:1px solid #bfdbfe;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif;}
+.ehist-edit:disabled{opacity:0.4;cursor:not-allowed;}
+
+/* CHALLENGES */
+.ch-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow);}
+.ch-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.ch-name{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--navy);}
+.ch-desc{font-size:11px;color:var(--text2);margin-bottom:8px;}
+.badge{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;}
+.b-active{background:var(--greenL);color:var(--green);}
+.b-done{background:var(--ivory);color:var(--text2);}
+.b-upcoming{background:var(--blueL);color:var(--blue);}
+.ch-prog-bar{height:8px;background:var(--border);border-radius:20px;overflow:hidden;margin-bottom:4px;}
+.ch-prog-fill{height:100%;background:linear-gradient(90deg,var(--saffron),var(--saffron2));border-radius:20px;transition:width 0.5s;}
+
+/* JOURNAL */
+.jtextarea{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:10px;font-size:12px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:90px;transition:border-color 0.2s;}
+.jtextarea:focus{border-color:var(--saffron);}
+.jentry{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);transition:all 0.2s;}
+.jentry:hover{box-shadow:var(--shadowM);border-color:var(--saffron2);}
+.jdate{font-size:10px;color:var(--saffron);font-family:'JetBrains Mono',monospace;margin-bottom:6px;font-weight:600;}
+.jtext{font-size:12px;color:var(--text);line-height:1.7;}
+.jmood{font-size:10px;color:var(--text2);margin-top:6px;display:flex;justify-content:space-between;align-items:center;}
+.jselect{background:var(--card);border:1.5px solid var(--border);border-radius:9px;padding:7px 10px;font-size:12px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;}
+.addinput{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:9px;padding:8px 12px;font-size:12px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;}
+.addbtn{border:1.5px solid var(--saffron);border-radius:9px;padding:8px 14px;font-size:11px;color:var(--saffron);cursor:pointer;font-weight:600;white-space:nowrap;font-family:'DM Sans',sans-serif;background:var(--saffronL);transition:all 0.2s;}
+.addbtn:hover{background:var(--saffron);color:#fff;}
+.addbtn2{border:1.5px solid var(--navy);border-radius:9px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.addbtn2:hover{background:var(--navyM);}
+
+/* RULE */
+.rule-item{display:flex;gap:8px;align-items:flex-start;padding:9px 12px;background:var(--ivory);border-radius:9px;border:1px solid var(--border);margin-bottom:6px;}
+.rnum{width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--saffron2);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rtext{font-size:11px;color:var(--text);line-height:1.5;flex:1;}
+.del-r{background:transparent;border:none;color:var(--text3);cursor:pointer;font-size:14px;}.del-r:hover{color:var(--red);}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(26,37,64,0.5);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);}
+.overlay.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadowL);}
+.modal-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:16px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;}
+.mclose{background:var(--ivory);border:1px solid var(--border);border-radius:50%;width:28px;height:28px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2);}
+
+/* NO RESULT */
+.empty-state{text-align:center;padding:30px;color:var(--text3);font-size:12px;}
+.empty-icon{font-size:36px;margin-bottom:8px;}
+
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
+@media(max-width:560px){.stats-grid,.sum-grid{grid-template-columns:repeat(2,1fr);}.form-grid,.form-grid-3,.form-grid-4{grid-template-columns:1fr 1fr;}.energy-grid{grid-template-columns:1fr;}.qgrid{grid-template-columns:repeat(2,1fr);}}
+</style>
+
+<div class="topbar">
+  <div class="logo">⚡ <span>TradeFlow</span> Pro</div>
+  <div class="topbar-right">
+    <div class="date-badge" id="top-date"></div>
+    <div class="clock-badge" id="clk">--:--</div>
+  </div>
+</div>
+<div class="tabbar">
+  <button class="tb active" onclick="goTab('today',this)">📅 Schedule</button>
+  <button class="tb" onclick="goTab('agent',this)">🤖 AI Coach</button>
+  <button class="tb" onclick="goTab('trading',this)">📊 Trade Log</button>
+  <button class="tb" onclick="goTab('energy',this)">⚡ Energy</button>
+</div>
+<div class="tabbar2">
+  <button class="tb" onclick="goTab('challenges',this)">🏆 Challenges</button>
+  <button class="tb" onclick="goTab('journal',this)">📖 Journal</button>
+  <button class="tb" onclick="goTab('history',this)">🗂️ History</button>
+</div>
+
+<div class="main">
+<!-- REMINDER -->
+<div class="reminder" id="rem-strip">
+  <span style="font-size:20px;">🔔</span>
+  <div class="rem-text" id="rem-text"></div>
+  <button class="rem-dismiss" onclick="document.getElementById('rem-strip').classList.remove('show')">Got it</button>
+</div>
+
+<!-- ══════════ SCHEDULE ══════════ -->
+<div class="section active" id="tab-today">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);" id="today-date"></div>
+      <div style="font-size:11px;color:var(--text2);margin-top:3px;" id="greeting"></div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:10px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Daily Progress</div>
+      <div style="font-size:26px;font-weight:700;color:var(--saffron);font-family:'JetBrains Mono',monospace;" id="prog-pct">0%</div>
+    </div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-labels"><span id="done-lbl" style="font-weight:600;">0 completed</span><span id="total-lbl">16 tasks</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+  <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:700;">Today's Energy</div>
+  <div class="mood-row">
+    <button class="mbtn" onclick="setMood(this,'🔥 On Fire')">🔥 On Fire</button>
+    <button class="mbtn" onclick="setMood(this,'⚡ Charged')">⚡ Charged</button>
+    <button class="mbtn" onclick="setMood(this,'😌 Calm')">😌 Calm</button>
+    <button class="mbtn" onclick="setMood(this,'😴 Tired')">😴 Tired</button>
+    <button class="mbtn" onclick="setMood(this,'🧘 Mindful')">🧘 Mindful</button>
+    <button class="mbtn" onclick="setMood(this,'😤 Frustrated')">😤 Frustrated</button>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card gold"><div class="stat-num" id="s-streak" style="color:var(--saffron);">0</div><div class="stat-lbl">Day Streak</div></div>
+    <div class="stat-card grn"><div class="stat-num" id="s-done" style="color:var(--green);">0</div><div class="stat-lbl">Completed</div></div>
+    <div class="stat-card blu"><div class="stat-num" id="s-total" style="color:var(--blue);">16</div><div class="stat-lbl">Scheduled</div></div>
+    <div class="stat-card pur"><div class="stat-num" id="s-mood" style="font-size:18px;">--</div><div class="stat-lbl">Mood</div></div>
+  </div>
+  <div class="card"><div class="ctitle"><div class="ctitle-bar"></div>Daily Schedule — Tap any task to mark complete</div><div id="sch-list"></div></div>
+</div>
+
+<!-- ══════════ AI COACH ══════════ -->
+<div class="section" id="tab-agent">
+  <div class="prayer-box">
+    <div class="prayer-om">🕉️</div>
+    <div class="prayer-text">Om Namah Shivaya — May Lord Shiva bless your trades with clarity, discipline, and prosperity.</div>
+    <div class="prayer-mantra">"Karmanye Vadhikaraste Ma Phaleshu Kada Chana"</div>
+  </div>
+  <div class="qgrid">
+    <div class="qcard" onclick="qa('Give me powerful morning motivation for my trading day. Reference Hindu wisdom.')"><div class="qicon">🌅</div><div class="qlbl">Morning Boost</div></div>
+    <div class="qcard" onclick="qa('Give me 5 key VWAP trading tips for Nifty 50 intraday trading.')"><div class="qicon">📈</div><div class="qlbl">VWAP Tips</div></div>
+    <div class="qcard" onclick="qa('Guide me through box breathing exercise step by step.')"><div class="qicon">🧘</div><div class="qlbl">Box Breathing</div></div>
+    <div class="qcard" onclick="qa('What should I focus on in pre-market analysis for Nifty 50?')"><div class="qicon">🔍</div><div class="qlbl">Pre-Market</div></div>
+    <div class="qcard" onclick="qa('Give me a powerful motivational quote about trading discipline.')"><div class="qicon">💬</div><div class="qlbl">Motivation</div></div>
+    <div class="qcard" onclick="qa('How can I improve my backtesting for swing trading in Indian markets?')"><div class="qicon">🔬</div><div class="qlbl">Backtest Help</div></div>
+  </div>
+  <div class="card"><div class="ctitle"><div class="ctitle-bar"></div>Chat with AI Coach</div>
+    <div class="chatbox" id="chatbox"><div class="msg"><div class="ava ai">TF</div><div class="bubble">Jai Shri Ram! 🙏 I'm your TradeFlow Coach. Ask me anything about VWAP strategy, Nifty 50, mindfulness, or motivation. Let's make today count! 💪</div></div></div>
+    <div class="irow" style="margin-top:8px;"><input class="ainput" id="ai-inp" placeholder="Ask your coach anything..." onkeydown="if(event.key==='Enter')sendMsg()"/><button class="abtn" id="send-btn" onclick="sendMsg()">Send ↗</button></div>
+  </div>
+</div>
+
+<!-- ══════════ TRADE LOG ══════════ -->
+<div class="section" id="tab-trading">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--navy);">📊 Trade Log</div>
+    <button class="btn-saffron" onclick="openSessionForm(-1)">+ Log Today's Trades</button>
+  </div>
+  <div class="vwap-box">
+    <div class="vwap-title">⚡ Strategy: VWAP-Based Nifty 50 · Multiple Trades per Session</div>
+    <div class="vr"><div class="vdot"></div>Each session groups all trades of the day · P&L auto-calculated per trade</div>
+    <div class="vr"><div class="vdot"></div>Order Block + VWAP confluence = highest-probability entry · Max 1% risk</div>
+  </div>
+
+  <!-- SESSION FORM -->
+  <div id="session-form-wrap" style="display:none;">
+    <div class="card" style="border-color:var(--saffron2);">
+      <div class="ctitle"><div class="ctitle-bar"></div><span id="session-form-title">New Trading Session</span></div>
+
+      <div style="background:var(--ivory);border-radius:12px;padding:12px;margin-bottom:12px;border:1px solid var(--border);">
+        <div class="form-grid" style="margin-bottom:8px;">
+          <div class="fgrp"><div class="flbl">Session Date</div><input type="date" class="finput" id="ses-date"></div>
+          <div class="fgrp"><div class="flbl">Pre-Market View</div><input class="finput" id="ses-premarket" placeholder="Gap up/down, SGX bias..."></div>
+        </div>
+        <div class="fgrp" style="margin-bottom:8px;"><div class="flbl">Key Levels to Watch</div><input class="finput" id="ses-keylevels" placeholder="Support, Resistance, VWAP, Order Blocks, Fib levels..."></div>
+        <div class="form-grid">
+          <div class="fgrp"><div class="flbl">Overall Market View</div><input class="finput" id="ses-marketview" placeholder="Bullish / Bearish / Sideways..."></div>
+          <div class="fgrp"><div class="flbl">Overall Session Emotion</div>
+            <select class="fselect" id="ses-emotion"><option>😌 Calm & Disciplined</option><option>😰 Anxious/Fearful</option><option>🤑 Greedy</option><option>😤 Frustrated</option><option>💪 Confident</option><option>😶 Neutral</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="trade-rows-container"></div>
+      <button class="add-trade-btn" onclick="addTradeRow()">＋ Add Another Trade to This Session</button>
+
+      <div class="sum-bar" id="session-summary" style="margin-top:14px;">
+        <div class="sum-title">Session Summary (Live)</div>
+        <div class="sum-grid">
+          <div class="sum-stat"><div class="sum-val" id="sum-trades">0</div><div class="sum-lbl">Trades</div></div>
+          <div class="sum-stat"><div class="sum-val" id="sum-gross">₹0</div><div class="sum-lbl">Gross P&L</div></div>
+          <div class="sum-stat"><div class="sum-val" id="sum-net">₹0</div><div class="sum-lbl">Net P&L</div></div>
+          <div class="sum-stat"><div class="sum-val" id="sum-wl">0W/0L</div><div class="sum-lbl">Win / Loss</div></div>
+          <div class="sum-stat"><div class="sum-val" id="sum-brok">₹0</div><div class="sum-lbl">Brokerage</div></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn-saffron" onclick="saveSession()">💾 Save All Trades</button>
+        <button class="btn-ghost" onclick="closeSessionForm()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sessions list -->
+  <div class="card">
+    <div class="ctitle"><div class="ctitle-bar"></div>All Trading Sessions</div>
+    <div class="filter-row">
+      <button class="fbtn active" onclick="filterSessions('all',this)">All Days</button>
+      <button class="fbtn" onclick="filterSessions('profit',this)">📈 Profit Days</button>
+      <button class="fbtn" onclick="filterSessions('loss',this)">📉 Loss Days</button>
+      <button class="fbtn" onclick="filterSessions('Pass',this)">✅ Rule Pass</button>
+      <button class="fbtn" onclick="filterSessions('Fail',this)">❌ Rule Fail</button>
+    </div>
+    <div id="sessions-list"><div class="empty-state"><div class="empty-icon">📊</div>No sessions yet.<br>Click "+ Log Today's Trades" to begin.</div></div>
+  </div>
+</div>
+
+<!-- ══════════ ENERGY ══════════ -->
+<div class="section" id="tab-energy">
+  <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:14px;">⚡ Energy Tracker</div>
+  <div class="card">
+    <div class="ctitle"><div class="ctitle-bar"></div>Log Today's Energy Levels</div>
+    <div class="energy-grid">
+      <div class="energy-card"><div class="energy-title">🧠 Mental Energy</div><div class="slider-wrap"><input type="range" class="slider" id="e-mental" min="1" max="10" value="7" oninput="document.getElementById('em-val').textContent=this.value"><div class="slider-val" id="em-val">7</div></div></div>
+      <div class="energy-card"><div class="energy-title">💪 Physical Energy</div><div class="slider-wrap"><input type="range" class="slider" id="e-physical" min="1" max="10" value="7" oninput="document.getElementById('ep-val').textContent=this.value"><div class="slider-val" id="ep-val">7</div></div></div>
+      <div class="energy-card"><div class="energy-title">😊 Emotional State</div><div class="slider-wrap"><input type="range" class="slider" id="e-emotional" min="1" max="10" value="7" oninput="document.getElementById('ee-val').textContent=this.value"><div class="slider-val" id="ee-val">7</div></div></div>
+      <div class="energy-card"><div class="energy-title">🎯 Focus Level</div><div class="slider-wrap"><input type="range" class="slider" id="e-focus" min="1" max="10" value="7" oninput="document.getElementById('ef-val').textContent=this.value"><div class="slider-val" id="ef-val">7</div></div></div>
+    </div>
+    <div class="fgrp"><div class="flbl" style="margin-bottom:4px;">Notes</div><input class="finput" id="e-note" placeholder="How are you feeling? Any blockers?"></div>
+    <button class="energy-save-btn" onclick="logEnergy()">✅ Log Energy for Today</button>
+  </div>
+  <div class="card"><div class="ctitle"><div class="ctitle-bar"></div>Energy History</div><div id="energy-hist"><div class="empty-state">No logs yet.</div></div></div>
+</div>
+
+<!-- ══════════ CHALLENGES ══════════ -->
+<div class="section" id="tab-challenges">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--navy);">🏆 Challenges</div>
+    <button class="addbtn" onclick="openM('challenge')">+ New Challenge</button>
+  </div>
+  <div id="ch-list"><div class="empty-state"><div class="empty-icon">🏆</div>No challenges yet.</div></div>
+</div>
+
+<!-- ══════════ JOURNAL ══════════ -->
+<div class="section" id="tab-journal">
+  <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:14px;">📖 Daily Journal</div>
+  <div class="card">
+    <div class="ctitle"><div class="ctitle-bar"></div><span id="j-form-title">New Entry</span></div>
+    <textarea class="jtextarea" id="j-text" placeholder="What did you learn today? How were your trades? What emotions came up? What will you improve tomorrow?"></textarea>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;">
+      <select class="jselect" id="j-mood"><option>🔥 On Fire</option><option>⚡ Charged</option><option>😌 Calm</option><option>😴 Tired</option><option>🧘 Mindful</option><option>😤 Frustrated</option><option>😊 Happy</option></select>
+      <input class="addinput" id="j-tag" placeholder="Tag (trade win, lesson...)" style="flex:1;min-width:0;"/>
+      <button class="addbtn2" onclick="saveJ()">Save Entry</button>
+      <button class="btn-ghost" id="j-cancel-btn" style="display:none;" onclick="cancelJEdit()">Cancel</button>
+    </div>
+  </div>
+  <div id="j-entries"></div>
+</div>
+
+<!-- ══════════ HISTORY ══════════ -->
+<div class="section" id="tab-history">
+  <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:14px;">🗂️ History — Pull Any Day, Any Month</div>
+
+  <div class="stats-grid" style="margin-bottom:14px;">
+    <div class="stat-card gold"><div class="stat-num" id="h-streak" style="color:var(--saffron);">0</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-card blu"><div class="stat-num" id="h-days" style="color:var(--blue);">0</div><div class="stat-lbl">Days Tracked</div></div>
+    <div class="stat-card grn"><div class="stat-num" id="h-sessions" style="color:var(--green);">0</div><div class="stat-lbl">Sessions</div></div>
+    <div class="stat-card pur"><div class="stat-num" id="h-journals" style="color:var(--purple);">0</div><div class="stat-lbl">Journals</div></div>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="hist-search-bar">
+    <div class="fgrp" style="flex:0 0 auto;margin-bottom:0;">
+      <div class="flbl" style="margin-bottom:3px;">Specific Date</div>
+      <input type="date" class="finput" id="h-date" style="width:150px;">
+    </div>
+    <div class="fgrp" style="flex:0 0 auto;margin-bottom:0;">
+      <div class="flbl" style="margin-bottom:3px;">Month</div>
+      <select class="fselect" id="h-month" style="width:120px;">
+        <option value="">All Months</option>
+        <option value="01">January</option><option value="02">February</option><option value="03">March</option>
+        <option value="04">April</option><option value="05">May</option><option value="06">June</option>
+        <option value="07">July</option><option value="08">August</option><option value="09">September</option>
+        <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+      </select>
+    </div>
+    <div class="fgrp" style="flex:0 0 auto;margin-bottom:0;">
+      <div class="flbl" style="margin-bottom:3px;">Year</div>
+      <select class="fselect" id="h-year" style="width:100px;">
+        <option value="">All Years</option>
+        <option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option>
+      </select>
+    </div>
+    <div class="fgrp" style="flex:1;min-width:100px;margin-bottom:0;">
+      <div class="flbl" style="margin-bottom:3px;">Section</div>
+      <select class="fselect" id="h-section">
+        <option value="all">All Sections</option>
+        <option value="schedule">📅 Schedule</option>
+        <option value="trades">📊 Trades</option>
+        <option value="energy">⚡ Energy</option>
+        <option value="journal">📖 Journal</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:6px;align-items:flex-end;">
+      <button class="search-btn" onclick="applyHistoryFilter()">🔍 Search</button>
+      <button class="clear-btn" onclick="clearHistoryFilter()">✕ Clear</button>
+    </div>
+  </div>
+
+  <div id="hist-results">
+    <div class="hist-section" id="hs-schedule"><div class="hist-sec-hdr">📅 Schedule History</div><div id="hist-schedule"></div></div>
+    <div class="hist-section" id="hs-trades"><div class="hist-sec-hdr">📊 Trade Sessions History</div><div id="hist-trades"></div></div>
+    <div class="hist-section" id="hs-energy"><div class="hist-sec-hdr">⚡ Energy History</div><div id="hist-energy"></div></div>
+    <div class="hist-section" id="hs-journals"><div class="hist-sec-hdr">📖 Journal History</div><div id="hist-journals"></div></div>
+  </div>
+</div>
+</div>
+
+<!-- CHALLENGE MODAL -->
+<div class="overlay" id="ov-challenge">
+  <div class="modal">
+    <div class="modal-title"><span id="ch-modal-title">New Challenge</span><button class="mclose" onclick="closeM('challenge')">✕</button></div>
+    <div class="fgrp"><div class="flbl">Name</div><input class="finput" id="cn-name" placeholder="30-Day VWAP Discipline"></div>
+    <div class="fgrp"><div class="flbl">Description</div><input class="finput" id="cn-desc" placeholder="What will you commit to?"></div>
+    <div class="fgrp"><div class="flbl">Start Date</div><input type="date" class="finput" id="cn-start"></div>
+    <div class="fgrp"><div class="flbl">End Date</div><input type="date" class="finput" id="cn-end"></div>
+    <button class="btn-saffron" style="width:100%;margin-top:8px;" id="ch-save-btn" onclick="saveChallenge()">Create Challenge</button>
+  </div>
+</div>
+<!-- ENERGY EDIT MODAL -->
+<div class="overlay" id="ov-energy-edit">
+  <div class="modal">
+    <div class="modal-title">⚡ Edit Energy Log<button class="mclose" onclick="closeM('energy-edit')">✕</button></div>
+    <div class="energy-grid" style="margin-bottom:10px;">
+      <div class="energy-card"><div class="energy-title">🧠 Mental</div><div class="slider-wrap"><input type="range" class="slider" id="ee-mental" min="1" max="10" value="7" oninput="document.getElementById('eem-val').textContent=this.value"><div class="slider-val" id="eem-val">7</div></div></div>
+      <div class="energy-card"><div class="energy-title">💪 Physical</div><div class="slider-wrap"><input type="range" class="slider" id="ee-physical" min="1" max="10" value="7" oninput="document.getElementById('eep-val').textContent=this.value"><div class="slider-val" id="eep-val">7</div></div></div>
+      <div class="energy-card"><div class="energy-title">😊 Emotional</div><div class="slider-wrap"><input type="range" class="slider" id="ee-emotional" min="1" max="10" value="7" oninput="document.getElementById('eee-val').textContent=this.value"><div class="slider-val" id="eee-val">7</div></div></div>
+      <div class="energy-card"><div class="energy-title">🎯 Focus</div><div class="slider-wrap"><input type="range" class="slider" id="ee-focus" min="1" max="10" value="7" oninput="document.getElementById('eef-val').textContent=this.value"><div class="slider-val" id="eef-val">7</div></div></div>
+    </div>
+    <div class="fgrp"><div class="flbl">Notes</div><input class="finput" id="ee-note"></div>
+    <button class="btn-saffron" style="width:100%;margin-top:8px;" onclick="saveEnergyEdit()">Save Changes</button>
+  </div>
+</div>
+
+<script>
+const SCH=[
+  {t:'6:00',label:'6:00 AM',n:'Wake Up',desc:'Rise, drink water, light stretch',tag:'wake',tc:'tag-wake',icon:'🌅'},
+  {t:'6:30',label:'6:30 – 8:00 AM',n:'Mindfulness, Physical Activity & Prayers',desc:'Box breathing (4-4-4-4) · Jogging · Walk · Hindu prayers & meditation 🕉️',tag:'morning',tc:'tag-morning',icon:'🧘'},
+  {t:'8:00',label:'8:00 – 8:40 AM',n:'Freshen Up & Breakfast',desc:'Personal hygiene · Nutritious breakfast · Prepare mentally',tag:'fresh',tc:'tag-fresh',icon:'🚿'},
+  {t:'8:40',label:'8:40 – 9:15 AM',n:'Pre-Market Analysis',desc:'SGX Nifty · Gap analysis · Key levels · VWAP bias · Set day bias',tag:'premarket',tc:'tag-premarket',icon:'🔍'},
+  {t:'9:15',label:'9:15 – 11:30 AM',n:'🔴 LIVE TRADING — Nifty 50 VWAP',desc:'Follow entry checklist · Log every trade · No revenge trades',tag:'trading',tc:'tag-trading',icon:'📈'},
+  {t:'11:30',label:'11:30 – 12:00 PM',n:'Swing Stocks Listing',desc:'Scan & shortlist swing candidates · Mark key levels',tag:'swing',tc:'tag-swing',icon:'📋'},
+  {t:'12:00',label:'12:00 – 12:30 PM',n:'Free Time',desc:'Rest · Walk · Decompress after trading',tag:'free',tc:'tag-free',icon:'☕'},
+  {t:'12:30',label:'12:30 – 1:30 PM',n:'Backtesting & Stock Analysis',desc:'Backtest VWAP setups · Chart analysis · Refine strategy',tag:'backtest',tc:'tag-backtest',icon:'🔬'},
+  {t:'13:30',label:'1:30 – 3:00 PM',n:'Free Time / Market Watch / Lunch',desc:'Lunch · Watch market if needed · Rest',tag:'free',tc:'tag-free',icon:'🍽️'},
+  {t:'15:00',label:'3:00 – 4:30 PM',n:'Learning',desc:'Trading books · Courses · YouTube · Market education',tag:'learning',tc:'tag-learning',icon:'📚'},
+  {t:'16:30',label:'4:30 – 5:00 PM',n:'Free Time',desc:'Rest · Family · Personal time',tag:'free',tc:'tag-free',icon:'🌤️'},
+  {t:'17:00',label:'5:00 – 6:00 PM',n:'Farming / Gardening / Business Plan',desc:'Alternate days · Farm work · Business planning',tag:'farm',tc:'tag-farm',icon:'🌾'},
+  {t:'18:00',label:'6:00 – 9:00 PM',n:'Dinner & Evening Free Time',desc:'Family · Dinner · Relax · Recharge',tag:'dinner',tc:'tag-dinner',icon:'🍛'},
+  {t:'21:00',label:'9:00 – 9:30 PM',n:'Day Tracking & Journal',desc:'Review trades · Log emotions · Reflect on day',tag:'journal',tc:'tag-journal',icon:'📖'},
+  {t:'21:30',label:'9:30 – 10:15 PM',n:'Book Reading — Swing Trading',desc:'Read, learn, grow. Feed your mind.',tag:'book',tc:'tag-book',icon:'📕'},
+  {t:'22:15',label:'10:15 PM — Lights Off 💤',n:'Sleep & Recovery',desc:'Rest deeply. Sleep is your sharpest edge.',tag:'sleep',tc:'tag-sleep',icon:'🌙'},
+];
+
+const REMINDERS=[
+  {h:6,m:0,msg:'<strong>6:00 AM</strong> — Rise and shine! A new day of opportunity begins 🌅'},
+  {h:6,m:30,msg:'<strong>6:30 AM</strong> — Mindfulness & Prayers 🕉️ Box breathing: 4·4·4·4'},
+  {h:8,m:0,msg:'<strong>8:00 AM</strong> — Freshen up & have a nutritious breakfast 🚿'},
+  {h:8,m:40,msg:'<strong>8:40 AM</strong> — Pre-Market Analysis! Check SGX, gaps, VWAP levels, set your bias 🔍'},
+  {h:9,m:15,msg:'<strong>9:15 AM</strong> — TRADING SESSION STARTS! Follow your checklist. Jai Shri Ram! 📈'},
+  {h:11,m:30,msg:'<strong>11:30 AM</strong> — Trading done. Log all trades. Scan swing stocks 📋'},
+  {h:12,m:30,msg:'<strong>12:30 PM</strong> — Backtesting & Stock Analysis 🔬'},
+  {h:15,m:0,msg:'<strong>3:00 PM</strong> — Learning time! Books, courses, education 📚'},
+  {h:17,m:0,msg:'<strong>5:00 PM</strong> — Farming / Gardening / Business Planning 🌾'},
+  {h:21,m:0,msg:'<strong>9:00 PM</strong> — Journal time. Reflect on your day 📖'},
+  {h:21,m:30,msg:'<strong>9:30 PM</strong> — Swing trading book time 📕'},
+  {h:22,m:15,msg:'<strong>10:15 PM</strong> — Lights off! Rest is your edge 🌙'},
+];
+
+const AI_RESP={
+  morning:["🌅 Jai Shri Ram! 'Arise, awake and stop not till the goal is reached.' Your VWAP strategy is your weapon — execute it today! 💪","🔥 Om Shakti! Traders who win are MORE disciplined. Stick to VWAP rules, detach from results. Jai Shri Krishna! ⚡"],
+  vwap:["📊 VWAP Tips for Nifty 50:\n1️⃣ Identify VWAP bias at 9:20 AM\n2️⃣ Above VWAP = buy dips · Below = sell rallies\n3️⃣ Order Block + VWAP = high-probability zone\n4️⃣ Volume MUST confirm the cross\n5️⃣ Best window: 9:15–11:30 AM 🎯"],
+  breathing:["🧘 Box Breathing (4-4-4-4):\n1️⃣ INHALE 4 counts... 1·2·3·4\n2️⃣ HOLD 4 counts... 1·2·3·4\n3️⃣ EXHALE 4 counts... 1·2·3·4\n4️⃣ HOLD empty 4 counts... 1·2·3·4\nRepeat 4 cycles. Om Shanti 🕉️"],
+  premarket:["🔍 Pre-Market Checklist:\n1️⃣ SGX Nifty & US markets\n2️⃣ Previous High/Low/Close\n3️⃣ Key S&R levels\n4️⃣ VWAP starting bias\n5️⃣ News/RBI/FII data\n6️⃣ Set: Bullish / Bearish / Wait 📊"],
+  motivation:["💬 'Market transfers money from impatient to patient.' — Buffett\nEvery rule-following day = WIN! 🏆","🔥 Yogah karmasu kaushalam — excellence in action is yoga. Process IS success! 🙏"],
+  backtest:["🔬 Backtesting Tips:\n1️⃣ Test min 100 VWAP setups\n2️⃣ Aim: >45% win rate + >1.5 R:R\n3️⃣ Test all market conditions\n4️⃣ Paper trade 30 days first\n\nVWAP works BEST with ADX > 25! 📊"],
+  default:["🙏 Your VWAP edge is consistency. What area can I help with today?","⚡ Jai Shri Ram! Your success is built one disciplined day at a time! 💪"],
+};
+function getResp(msg){const m=msg.toLowerCase();if(m.includes('morning')||m.includes('motivat'))return AI_RESP.morning[Math.floor(Math.random()*2)];if(m.includes('vwap')||m.includes('nifty'))return AI_RESP.vwap[0];if(m.includes('breath')||m.includes('box'))return AI_RESP.breathing[0];if(m.includes('pre-market')||m.includes('premarket'))return AI_RESP.premarket[0];if(m.includes('quote')||m.includes('inspir')||m.includes('disciplin'))return AI_RESP.motivation[Math.floor(Math.random()*2)];if(m.includes('backtest')||m.includes('swing'))return AI_RESP.backtest[0];if(m.includes('prayer')||m.includes('hindu')||m.includes('shiva'))return "🕉️ Om Namah Shivaya! Spiritual practice is the foundation of trading discipline. Jai Shri Ram! 🙏";if(m.includes('journal'))return "📖 Journaling is your most powerful tool! Record: best trade, worst trade, rule check, emotions. In 30 days you'll master your patterns! 🎯";return AI_RESP.default[Math.floor(Math.random()*2)];}
+
+let ST={tasks:{},mood:'',challenges:[{name:'30-Day VWAP Mastery',desc:'Only VWAP-confluenced trades',start:'2025-04-01',end:'2025-04-30',edited:false},{name:'Daily Journaling Streak',desc:'Journal every day without missing',start:'2025-04-15',end:'2025-05-15',edited:false}],sessions:[],journal:[],energy:[],history:{}};
+function save(){try{localStorage.setItem('tf8',JSON.stringify(ST));}catch(e){}}
+function load(){try{const d=localStorage.getItem('tf8');if(d)ST={...ST,...JSON.parse(d)};}catch(e){}}
+load();
+
+function getAllTabs(){return document.querySelectorAll('.tabbar .tb,.tabbar2 .tb');}
+let shownRem=new Set();
+function tick(){
+  const now=new Date(),h=now.getHours(),m=now.getMinutes();
+  document.getElementById('clk').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+  REMINDERS.forEach(r=>{const k=r.h+':'+r.m;if(h===r.h&&m===r.m&&!shownRem.has(k)){shownRem.add(k);document.getElementById('rem-text').innerHTML=r.msg;document.getElementById('rem-strip').classList.add('show');}});
+  highlightNow(h,m);
+}
+setInterval(tick,15000);tick();
+
+function toMins(t){const[h,m]=t.split(':').map(Number);return h*60+m;}
+function highlightNow(h,m){const mins=h*60+m;document.querySelectorAll('.sch-item').forEach((el,i)=>{el.classList.remove('now');const b=el.querySelector('.now-pill');if(b)b.remove();if(ST.tasks[i])return;const sm=toMins(SCH[i].t),nm=i<SCH.length-1?toMins(SCH[i+1].t):24*60;if(mins>=sm&&mins<nm){el.classList.add('now');const nb=document.createElement('span');nb.className='now-pill';nb.textContent='NOW';el.appendChild(nb);}});}
+
+function initDate(){
+  const now=new Date();
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const ds=days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+  document.getElementById('today-date').textContent=ds;
+  document.getElementById('top-date').textContent=now.getDate()+' '+months[now.getMonth()].slice(0,3)+' '+now.getFullYear();
+  const h=now.getHours();
+  document.getElementById('greeting').textContent=h<12?'Good Morning 🌅 — Focus, trade, and grow!':h<17?'Good Afternoon ☀️ — Stay disciplined!':h<20?'Good Evening 🌆 — Reflect and plan!':'Good Night 🌙 — Rest and recover!';
+  const key=now.toISOString().slice(0,10);
+  if(!ST.history[key])ST.history[key]={tasks:{},mood:'',date:key};
+  ST.tasks=ST.history[key].tasks||{};
+  renderSch();updateProg();
+  if(ST.history[key].mood){document.querySelectorAll('.mbtn').forEach(b=>{if(b.textContent===ST.history[key].mood){b.classList.add('sel');document.getElementById('s-mood').textContent=ST.history[key].mood.split(' ')[0];}});}
+}
+
+function goTab(id,el){getAllTabs().forEach(t=>t.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));el.classList.add('active');document.getElementById('tab-'+id).classList.add('active');if(id==='trading')renderSessions();if(id==='challenges')renderChallenges();if(id==='journal')renderJournal();if(id==='energy')renderEnergyHist();if(id==='history'){renderAllHistory();renderHistStats();}}
+
+function renderSch(){const list=document.getElementById('sch-list');list.innerHTML='';SCH.forEach((item,i)=>{const done=!!ST.tasks[i];const el=document.createElement('div');el.className='sch-item'+(done?' done':'');el.innerHTML=`<button class="chkb${done?' done':''}" onclick="toggleTask(${i},event)">${done?'✓':''}</button><div class="tcol">${item.label}</div><div class="tinfo"><div class="tname">${item.icon} ${item.n}</div><div class="tdesc">${item.desc}</div><span class="ttag ${item.tc}">${item.tag}</span></div>`;list.appendChild(el);});const now=new Date();highlightNow(now.getHours(),now.getMinutes());}
+function toggleTask(i,e){e.stopPropagation();ST.tasks[i]=!ST.tasks[i];const key=new Date().toISOString().slice(0,10);if(ST.history[key])ST.history[key].tasks={...ST.tasks};save();renderSch();updateProg();}
+function updateProg(){const done=Object.values(ST.tasks).filter(Boolean).length,total=SCH.length,pct=Math.round(done/total*100);document.getElementById('prog-fill').style.width=pct+'%';document.getElementById('prog-pct').textContent=pct+'%';document.getElementById('done-lbl').textContent=done+' completed';document.getElementById('s-done').textContent=done;document.getElementById('s-total').textContent=total;document.getElementById('s-streak').textContent=calcStreak();}
+function calcStreak(){let s=0;const now=new Date();for(let d=0;d<365;d++){const dt=new Date(now);dt.setDate(dt.getDate()-d);const k=dt.toISOString().slice(0,10);const day=ST.history[k];if(day&&Object.values(day.tasks||{}).filter(Boolean).length>=5)s++;else if(d>0)break;}return s;}
+function setMood(btn,mood){document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');ST.mood=mood;const key=new Date().toISOString().slice(0,10);if(ST.history[key])ST.history[key].mood=mood;document.getElementById('s-mood').textContent=mood.split(' ')[0];save();}
+
+function sendMsg(){const inp=document.getElementById('ai-inp');const msg=inp.value.trim();if(!msg)return;inp.value='';addMsg(msg,'u');document.getElementById('send-btn').disabled=true;const typId='t'+Date.now();const typ=document.createElement('div');typ.className='msg';typ.id=typId;typ.innerHTML='<div class="ava ai">TF</div><div class="bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>';document.getElementById('chatbox').appendChild(typ);scrollChat();setTimeout(()=>{const el=document.getElementById(typId);if(el)el.remove();addMsg(getResp(msg),'ai');document.getElementById('send-btn').disabled=false;},700+Math.random()*500);}
+function qa(msg){goTab('agent',getAllTabs()[1]);setTimeout(()=>{document.getElementById('ai-inp').value=msg;sendMsg();},150);}
+function addMsg(text,role){const box=document.getElementById('chatbox');const d=document.createElement('div');d.className='msg'+(role==='u'?' u':'');d.innerHTML=`<div class="ava ${role}">${role==='ai'?'TF':'You'}</div><div class="bubble">${text.replace(/\n/g,'<br>')}</div>`;box.appendChild(d);scrollChat();}
+function scrollChat(){document.getElementById('chatbox').scrollTop=document.getElementById('chatbox').scrollHeight;}
+
+/* ══════════════ MULTI-TRADE SESSION ══════════════ */
+let tradeRowCount=0,editingSessionIdx=-1;
+
+function openSessionForm(idx){
+  editingSessionIdx=idx>=0?idx:-1;tradeRowCount=0;
+  document.getElementById('session-form-wrap').style.display='block';
+  document.getElementById('session-form-title').textContent=editingSessionIdx>=0?'Edit Trading Session':'New Trading Session';
+  document.getElementById('trade-rows-container').innerHTML='';
+  if(editingSessionIdx>=0){
+    const s=ST.sessions[editingSessionIdx];
+    document.getElementById('ses-date').value=s.date||'';
+    document.getElementById('ses-premarket').value=s.premarket||'';
+    document.getElementById('ses-keylevels').value=s.keylevels||'';
+    document.getElementById('ses-marketview').value=s.marketview||'';
+    document.getElementById('ses-emotion').value=s.emotion||'😌 Calm & Disciplined';
+    s.trades.forEach(t=>addTradeRow(t));
+  } else {
+    document.getElementById('ses-date').value=new Date().toISOString().slice(0,10);
+    ['ses-premarket','ses-keylevels','ses-marketview'].forEach(id=>document.getElementById(id).value='');
+    addTradeRow();
+  }
+  document.getElementById('session-form-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeSessionForm(){document.getElementById('session-form-wrap').style.display='none';editingSessionIdx=-1;}
+
+function addTradeRow(p){
+  tradeRowCount++;const n=tradeRowCount;
+  const container=document.getElementById('trade-rows-container');
+  const div=document.createElement('div');div.className='trade-row-card';div.id='tr-row-'+n;
+  div.innerHTML=`
+    <div class="tr-head">
+      <span class="tr-head-num">Trade #${n}</span>
+      <div style="display:flex;gap:6px;">
+        ${n>1?`<button style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:6px;padding:3px 10px;font-size:10px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;" onclick="removeTradeRow(${n})">✕ Remove</button>`:''}
+      </div>
+    </div>
+    <div class="tr-body">
+      <div class="form-grid-4" style="margin-bottom:8px;">
+        <div class="fgrp"><div class="flbl">Script</div><input class="finput" id="r${n}-script" placeholder="NIFTY50..." value="${p?p.script||'':''}"></div>
+        <div class="fgrp"><div class="flbl">Strategy</div>
+          <select class="fselect" id="r${n}-strategy">
+            <option${p&&p.strategy==='VWAP Breakout'?' selected':''}>VWAP Breakout</option>
+            <option${p&&p.strategy==='VWAP Retest'?' selected':''}>VWAP Retest</option>
+            <option${p&&p.strategy==='VWAP + Order Block'?' selected':''}>VWAP + Order Block</option>
+            <option${p&&p.strategy==='VWAP + EMA Cross'?' selected':''}>VWAP + EMA Cross</option>
+            <option${p&&p.strategy==='Anchored VWAP'?' selected':''}>Anchored VWAP</option>
+            <option${p&&p.strategy==='Other'?' selected':''}>Other</option>
+          </select>
+        </div>
+        <div class="fgrp"><div class="flbl">Entry Time</div><input type="time" class="finput" id="r${n}-entrytime" value="${p?p.entrytime||'':''}"></div>
+        <div class="fgrp"><div class="flbl">Exit Time</div><input type="time" class="finput" id="r${n}-exittime" value="${p?p.exittime||'':''}"></div>
+      </div>
+      <div class="form-grid-4" style="margin-bottom:8px;">
+        <div class="fgrp"><div class="flbl">Entry ₹</div><input type="number" class="finput" id="r${n}-entry" placeholder="24500" value="${p?p.entry||'':''}" oninput="calcRowPnL(${n})"></div>
+        <div class="fgrp"><div class="flbl">Exit ₹</div><input type="number" class="finput" id="r${n}-exit" placeholder="24650" value="${p?p.exit||'':''}" oninput="calcRowPnL(${n})"></div>
+        <div class="fgrp"><div class="flbl">Qty / Lots</div><input type="number" class="finput" id="r${n}-qty" placeholder="1" value="${p?p.qty||'':''}" oninput="calcRowPnL(${n})"></div>
+        <div class="fgrp"><div class="flbl">Brokerage ₹</div><input type="number" class="finput" id="r${n}-brok" placeholder="50" value="${p?p.brokerage||'':''}" oninput="calcRowPnL(${n})"></div>
+      </div>
+      <!-- AUTO P&L -->
+      <div class="pnl-pill" id="r${n}-pill">
+        <div class="pnl-seg"><div class="pnl-seg-val" id="r${n}-pgross">₹0</div><div class="pnl-seg-lbl">Gross</div></div>
+        <div class="pnl-seg"><div class="pnl-seg-val" id="r${n}-pnet">₹0</div><div class="pnl-seg-lbl">Net P&L</div></div>
+        <div class="pnl-seg"><div class="pnl-seg-val" id="r${n}-ppct">0%</div><div class="pnl-seg-lbl">P&L %</div></div>
+        <div class="pnl-seg"><div class="pnl-seg-val" id="r${n}-ppts">0 pts</div><div class="pnl-seg-lbl">Points</div></div>
+        <div class="pnl-seg"><div class="pnl-seg-val" id="r${n}-presult" style="font-size:16px;">—</div><div class="pnl-seg-lbl">Result</div></div>
+      </div>
+      <div class="form-grid-3" style="margin-top:8px;">
+        <div class="fgrp"><div class="flbl">Stop Loss ₹</div><input type="number" class="finput" id="r${n}-sl" placeholder="24400" value="${p?p.sl||'':''}"></div>
+        <div class="fgrp"><div class="flbl">Target ₹</div><input type="number" class="finput" id="r${n}-target" placeholder="24750" value="${p?p.target||'':''}"></div>
+        <div class="fgrp"><div class="flbl">Highest Hit ₹</div><input type="number" class="finput" id="r${n}-highest" placeholder="24700" value="${p?p.highest||'':''}"></div>
+      </div>
+      <div class="form-grid-3" style="margin-top:4px;">
+        <div class="fgrp"><div class="flbl">Days in Trade</div><input type="number" class="finput" id="r${n}-days" placeholder="1" value="${p?p.days||'':''}"></div>
+        <div class="fgrp"><div class="flbl">Pass / Fail</div>
+          <select class="fselect" id="r${n}-passfail">
+            <option value="Pass"${p&&p.passfail==='Pass'?' selected':''}>✅ Pass — Rules Followed</option>
+            <option value="Fail"${p&&p.passfail==='Fail'?' selected':''}>❌ Fail — Rules Broken</option>
+          </select>
+        </div>
+        <div class="fgrp"><div class="flbl">Emotion</div>
+          <select class="fselect" id="r${n}-emotion">
+            <option${p&&p.emotion==='😌 Calm'?' selected':''}>😌 Calm</option>
+            <option${p&&p.emotion==='😰 Anxious'?' selected':''}>😰 Anxious</option>
+            <option${p&&p.emotion==='🤑 Greedy'?' selected':''}>🤑 Greedy</option>
+            <option${p&&p.emotion==='😤 Frustrated'?' selected':''}>😤 Frustrated</option>
+            <option${p&&p.emotion==='💪 Confident'?' selected':''}>💪 Confident</option>
+            <option${p&&p.emotion==='😶 Neutral'?' selected':''}>😶 Neutral</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:4px;">
+        <div class="section-div" style="margin-top:8px;margin-bottom:6px;">✅ Entry Checklist</div>
+        <div class="chklist-row">
+          <label class="chk-item"><input type="checkbox" id="r${n}-c1" ${p&&p.chk1?'checked':''}> VWAP bias confirmed</label>
+          <label class="chk-item"><input type="checkbox" id="r${n}-c2" ${p&&p.chk2?'checked':''}> Volume spike</label>
+          <label class="chk-item"><input type="checkbox" id="r${n}-c3" ${p&&p.chk3?'checked':''}> Order Block ID</label>
+          <label class="chk-item"><input type="checkbox" id="r${n}-c4" ${p&&p.chk4?'checked':''}> Structure aligned</label>
+          <label class="chk-item"><input type="checkbox" id="r${n}-c5" ${p&&p.chk5?'checked':''}> No big news</label>
+          <label class="chk-item"><input type="checkbox" id="r${n}-c6" ${p&&p.chk6?'checked':''}> R:R ≥ 1:2</label>
+          <label class="chk-item"><input type="checkbox" id="r${n}-c7" ${p&&p.chk7?'checked':''}> SL set before entry</label>
+          <label class="chk-item"><input type="checkbox" id="r${n}-c8" ${p&&p.chk8?'checked':''}> Script confirmed</label>
+        </div>
+      </div>
+      <div class="fgrp" style="margin-top:4px;"><div class="flbl">Notes / Learnings</div><input class="finput" id="r${n}-notes" placeholder="What did this trade teach you?" value="${p?p.notes||'':''}"></div>
+    </div>
+  `;
+  container.appendChild(div);
+  if(p)calcRowPnL(n);
+  updateSessionSummary();
+}
+function removeTradeRow(n){const el=document.getElementById('tr-row-'+n);if(el)el.remove();updateSessionSummary();}
+
+function calcRowPnL(n){
+  const entry=parseFloat(document.getElementById('r'+n+'-entry')?.value)||0;
+  const exit=parseFloat(document.getElementById('r'+n+'-exit')?.value)||0;
+  const qty=parseFloat(document.getElementById('r'+n+'-qty')?.value)||0;
+  const brok=parseFloat(document.getElementById('r'+n+'-brok')?.value)||0;
+  const gross=(exit-entry)*qty,net=gross-brok,pct=entry>0?((exit-entry)/entry*100):0,pts=exit-entry;
+  const pill=document.getElementById('r'+n+'-pill');
+  if(pill)pill.className='pnl-pill'+(net>0?' profit':net<0?' loss':'');
+  const fmt=v=>(v>=0?'+':'')+v.toFixed(2);
+  const col=v=>v>=0?'var(--green)':'var(--red)';
+  const sv=(id,val,c)=>{const el=document.getElementById(id);if(el){el.textContent=val;if(c)el.style.color=c;}};
+  sv('r'+n+'-pgross','₹'+fmt(gross),col(gross));
+  sv('r'+n+'-pnet','₹'+fmt(net),col(net));
+  sv('r'+n+'-ppct',fmt(pct)+'%',col(pct));
+  sv('r'+n+'-ppts',fmt(pts)+' pts',col(pts));
+  const res=document.getElementById('r'+n+'-presult');
+  if(res){res.textContent=net>0?'✅ Win':net<0?'❌ Loss':'⚖️ BE';res.style.color=net>0?'var(--green)':net<0?'var(--red)':'var(--saffron)';}
+  updateSessionSummary();
+}
+
+function updateSessionSummary(){
+  const rows=document.querySelectorAll('#trade-rows-container .trade-row-card');
+  let tG=0,tN=0,tB=0,wins=0,losses=0,cnt=0;
+  rows.forEach(row=>{const n=row.id.replace('tr-row-','');const e=parseFloat(document.getElementById('r'+n+'-entry')?.value)||0,x=parseFloat(document.getElementById('r'+n+'-exit')?.value)||0,q=parseFloat(document.getElementById('r'+n+'-qty')?.value)||0,b=parseFloat(document.getElementById('r'+n+'-brok')?.value)||0;if(!e&&!x&&!q)return;cnt++;const g=(x-e)*q,n2=g-b;tG+=g;tN+=n2;tB+=b;if(n2>0)wins++;else if(n2<0)losses++;});
+  const fmt=v=>(v>=0?'+':'')+v.toFixed(2);
+  const sv=(id,val,c)=>{const el=document.getElementById(id);if(el){el.textContent=val;if(c)el.style.color=c;}};
+  sv('sum-trades',cnt);
+  sv('sum-gross','₹'+fmt(tG),tG>=0?'#4ade80':'#f87171');
+  sv('sum-net','₹'+fmt(tN),tN>=0?'#4ade80':'#f87171');
+  sv('sum-wl',wins+'W/'+losses+'L');
+  sv('sum-brok','₹'+tB.toFixed(2));
+}
+
+function saveSession(){
+  const rows=document.querySelectorAll('#trade-rows-container .trade-row-card');
+  const trades=[];
+  rows.forEach(row=>{
+    const n=row.id.replace('tr-row-','');
+    const e=parseFloat(document.getElementById('r'+n+'-entry')?.value)||0;
+    const x=parseFloat(document.getElementById('r'+n+'-exit')?.value)||0;
+    const q=parseFloat(document.getElementById('r'+n+'-qty')?.value)||0;
+    const b=parseFloat(document.getElementById('r'+n+'-brok')?.value)||0;
+    const gross=(x-e)*q,net=gross-b,pct=e>0?((x-e)/e*100):0;
+    trades.push({
+      script:document.getElementById('r'+n+'-script')?.value||'Nifty 50',
+      strategy:document.getElementById('r'+n+'-strategy')?.value,
+      entrytime:document.getElementById('r'+n+'-entrytime')?.value||'',
+      exittime:document.getElementById('r'+n+'-exittime')?.value||'',
+      entry:document.getElementById('r'+n+'-entry')?.value||'',
+      exit:document.getElementById('r'+n+'-exit')?.value||'',
+      qty:document.getElementById('r'+n+'-qty')?.value||'',
+      brokerage:b,sl:document.getElementById('r'+n+'-sl')?.value||'',
+      target:document.getElementById('r'+n+'-target')?.value||'',
+      pnlgross:gross.toFixed(2),pnl:net.toFixed(2),pnlpct:pct.toFixed(2),
+      result:net>0?'Win':net<0?'Loss':'Breakeven',
+      highest:document.getElementById('r'+n+'-highest')?.value||'',
+      days:document.getElementById('r'+n+'-days')?.value||'1',
+      passfail:document.getElementById('r'+n+'-passfail')?.value||'Pass',
+      emotion:document.getElementById('r'+n+'-emotion')?.value||'😌 Calm',
+      chk1:document.getElementById('r'+n+'-c1')?.checked||false,
+      chk2:document.getElementById('r'+n+'-c2')?.checked||false,
+      chk3:document.getElementById('r'+n+'-c3')?.checked||false,
+      chk4:document.getElementById('r'+n+'-c4')?.checked||false,
+      chk5:document.getElementById('r'+n+'-c5')?.checked||false,
+      chk6:document.getElementById('r'+n+'-c6')?.checked||false,
+      chk7:document.getElementById('r'+n+'-c7')?.checked||false,
+      chk8:document.getElementById('r'+n+'-c8')?.checked||false,
+      notes:document.getElementById('r'+n+'-notes')?.value||'',
+    });
+  });
+  const totalNet=trades.reduce((s,t)=>s+parseFloat(t.pnl),0);
+  const totalBrok=trades.reduce((s,t)=>s+parseFloat(t.brokerage),0);
+  const wins=trades.filter(t=>t.result==='Win').length;
+  const session={
+    date:document.getElementById('ses-date').value,
+    premarket:document.getElementById('ses-premarket').value,
+    keylevels:document.getElementById('ses-keylevels').value,
+    marketview:document.getElementById('ses-marketview').value,
+    emotion:document.getElementById('ses-emotion').value,
+    trades,totalNet:totalNet.toFixed(2),totalBrok:totalBrok.toFixed(2),
+    wins,losses:trades.length-wins,edited:editingSessionIdx>=0,
+  };
+  if(editingSessionIdx>=0)ST.sessions[editingSessionIdx]={...session,edited:true};
+  else ST.sessions.push(session);
+  save();closeSessionForm();renderSessions();renderHistStats();
+}
+
+let sessionFilter='all';
+function filterSessions(f,btn){sessionFilter=f;document.querySelectorAll('#tab-trading .fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderSessions();}
+
+function renderSessions(){
+  const box=document.getElementById('sessions-list');box.innerHTML='';
+  let list=ST.sessions.map((s,i)=>({...s,_i:i})).reverse();
+  if(sessionFilter==='profit')list=list.filter(s=>parseFloat(s.totalNet)>0);
+  else if(sessionFilter==='loss')list=list.filter(s=>parseFloat(s.totalNet)<0);
+  else if(sessionFilter==='Pass')list=list.filter(s=>s.trades.every(t=>t.passfail==='Pass'));
+  else if(sessionFilter==='Fail')list=list.filter(s=>s.trades.some(t=>t.passfail==='Fail'));
+  if(!list.length){box.innerHTML='<div class="empty-state"><div class="empty-icon">📊</div>No sessions match this filter.</div>';return;}
+  list.forEach(s=>{
+    const net=parseFloat(s.totalNet),uid='ses-'+s._i;
+    const d=document.createElement('div');d.className='session-card';
+    d.innerHTML=`
+      <div class="sc-top">
+        <div>
+          <div class="sc-date">${formatDate(s.date)} ${s.edited?'<span class="badge-edited">edited</span>':''}</div>
+          <div class="sc-meta">${s.marketview||''} · ${s.emotion||''} · Brokerage ₹${s.totalBrok}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="sc-pnl ${net>=0?'win':'loss'}">₹${net>=0?'+':''}${net.toFixed(2)}</div>
+          <div style="font-size:10px;color:var(--text2);margin-top:2px;">${s.trades.length} trade${s.trades.length!==1?'s':''} · ${s.wins}W / ${s.losses}L</div>
+          <div style="display:flex;gap:5px;margin-top:6px;justify-content:flex-end;">
+            <button class="btn-sm btn-sm-edit" onclick="openSessionForm(${s._i})" ${s.edited?'disabled':''}>✏️ ${s.edited?'Edited':'Edit'}</button>
+            <button class="btn-sm btn-sm-del" onclick="deleteSession(${s._i})">🗑</button>
+          </div>
+        </div>
+      </div>
+      <div class="sc-trades-wrap">
+        ${s.trades.map((t,ti)=>{const p=parseFloat(t.pnl);return `
+          <div class="sc-tr-row">
+            <div class="sc-tr-num">#${ti+1}</div>
+            <div class="sc-tr-info">
+              <div class="sc-tr-name">${t.script} · ${t.strategy}</div>
+              <div class="sc-tr-sub">₹${t.entry||'--'} → ₹${t.exit||'--'} · Qty: ${t.qty||'--'} · ${t.entrytime||'--'}–${t.exittime||'--'} · SL:₹${t.sl||'--'} · Tgt:₹${t.target||'--'}</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="sc-tr-pnl ${t.result==='Win'?'win':t.result==='Loss'?'loss':'be'}">₹${p>=0?'+':''}${p.toFixed(2)}</div>
+              <div style="display:flex;gap:4px;justify-content:flex-end;margin-top:3px;">
+                <span class="res-pill ${t.result==='Win'?'res-win':t.result==='Loss'?'res-loss':'res-be'}">${t.result}</span>
+                <span class="res-pill ${t.passfail==='Pass'?'res-win':'res-loss'}">${t.passfail}</span>
+              </div>
+            </div>
+          </div>
+        `;}).join('')}
+      </div>
+      <div style="padding:0 14px 10px;">
+        <span class="exp-btn" onclick="toggleDetail('${uid}')">▼ Full Session Details</span>
+      </div>
+      <div class="sc-detail" id="${uid}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          ${s.premarket?`<div style="background:var(--card);border-radius:8px;padding:8px;border:1px solid var(--border);"><div style="font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;margin-bottom:3px;">Pre-Market</div><div style="font-size:11px;">${s.premarket}</div></div>`:''}
+          ${s.keylevels?`<div style="background:var(--card);border-radius:8px;padding:8px;border:1px solid var(--border);"><div style="font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;margin-bottom:3px;">Key Levels</div><div style="font-size:11px;">${s.keylevels}</div></div>`:''}
+        </div>
+        ${s.trades.map((t,ti)=>`
+          <div style="background:var(--card);border-radius:10px;padding:10px;margin-bottom:8px;border:1px solid var(--border);">
+            <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:6px;">Trade #${ti+1} — ${t.script}</div>
+            <div style="font-size:10px;color:var(--text2);margin-bottom:6px;">
+              Checklist: ${[t.chk1,t.chk2,t.chk3,t.chk4,t.chk5,t.chk6,t.chk7,t.chk8].map(c=>c?'✅':'❌').join(' ')}
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:10px;">
+              <div>Gross: <strong>₹${parseFloat(t.pnlgross||0).toFixed(2)}</strong></div>
+              <div>Net: <strong>₹${parseFloat(t.pnl||0).toFixed(2)}</strong></div>
+              <div>P&L%: <strong>${parseFloat(t.pnlpct||0).toFixed(2)}%</strong></div>
+              <div>Highest: <strong>₹${t.highest||'--'}</strong></div>
+              <div>Days: <strong>${t.days||'1'}</strong></div>
+              <div>Emotion: <strong>${t.emotion}</strong></div>
+            </div>
+            ${t.notes?`<div style="margin-top:6px;font-size:11px;color:var(--text2);padding:6px 8px;background:var(--ivory);border-radius:6px;">📝 ${t.notes}</div>`:''}
+          </div>
+        `).join('')}
+      </div>
+    `;
+    box.appendChild(d);
+  });
+}
+
+function toggleDetail(id){const el=document.getElementById(id);el.classList.toggle('open');const btn=el.previousElementSibling.querySelector('.exp-btn');if(btn)btn.textContent=el.classList.contains('open')?'▲ Hide Details':'▼ Full Session Details';}
+function deleteSession(i){if(confirm('Delete this trading session?')){ST.sessions.splice(i,1);save();renderSessions();renderHistStats();}}
+function formatDate(d){if(!d)return'--';const dt=new Date(d+'T00:00:00');const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return days[dt.getDay()]+', '+dt.getDate()+' '+months[dt.getMonth()]+' '+dt.getFullYear();}
+
+/* ══════════ HISTORY with SEARCH ══════════ */
+let histFilter={date:'',month:'',year:'',section:'all'};
+
+function applyHistoryFilter(){
+  histFilter.date=document.getElementById('h-date').value;
+  histFilter.month=document.getElementById('h-month').value;
+  histFilter.year=document.getElementById('h-year').value;
+  histFilter.section=document.getElementById('h-section').value;
+  renderAllHistory();
+}
+function clearHistoryFilter(){
+  document.getElementById('h-date').value='';
+  document.getElementById('h-month').value='';
+  document.getElementById('h-year').value='';
+  document.getElementById('h-section').value='all';
+  histFilter={date:'',month:'',year:'',section:'all'};
+  renderAllHistory();
+}
+
+function matchDate(dateStr){
+  if(!dateStr)return true;
+  if(histFilter.date&&dateStr!==histFilter.date)return false;
+  if(histFilter.month&&dateStr.slice(5,7)!==histFilter.month)return false;
+  if(histFilter.year&&dateStr.slice(0,4)!==histFilter.year)return false;
+  return true;
+}
+
+function showSection(id,show){const el=document.getElementById(id);if(el)el.style.display=show?'block':'none';}
+
+function renderAllHistory(){
+  const sec=histFilter.section;
+  showSection('hs-schedule',sec==='all'||sec==='schedule');
+  showSection('hs-trades',sec==='all'||sec==='trades');
+  showSection('hs-energy',sec==='all'||sec==='energy');
+  showSection('hs-journals',sec==='all'||sec==='journal');
+
+  // SCHEDULE
+  if(sec==='all'||sec==='schedule'){
+    const sh=document.getElementById('hist-schedule');sh.innerHTML='';
+    const keys=Object.keys(ST.history).filter(k=>matchDate(k)).sort().reverse();
+    if(!keys.length){sh.innerHTML='<div class="empty-state">No schedule data for this filter.</div>';return;}
+    keys.forEach(key=>{
+      const day=ST.history[key];const done=Object.values(day.tasks||{}).filter(Boolean).length;const pct=Math.round(done/SCH.length*100);
+      const d=document.createElement('div');d.className='hist-card';
+      d.innerHTML=`<div class="hist-top"><div class="hist-date">${formatDate(key)}</div><div style="display:flex;gap:8px;align-items:center;">${day.mood?`<span style="font-size:13px;">${day.mood}</span>`:''}<div style="font-size:12px;font-weight:700;color:var(--saffron);">${done}/${SCH.length} · ${pct}%</div></div></div><div style="margin-top:6px;"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text2);margin-bottom:3px;"><span>${done} tasks completed</span><span>${pct}%</span></div><div class="prog-bar" style="height:5px;"><div class="prog-fill" style="width:${pct}%"></div></div></div>`;
+      sh.appendChild(d);
+    });
+  }
+
+  // TRADES
+  if(sec==='all'||sec==='trades'){
+    const th=document.getElementById('hist-trades');th.innerHTML='';
+    const list=ST.sessions.filter(s=>matchDate(s.date)).slice().reverse();
+    if(!list.length){th.innerHTML='<div class="empty-state">No trade sessions for this filter.</div>';return;}
+    list.forEach(s=>{
+      const net=parseFloat(s.totalNet);const d=document.createElement('div');d.className='hist-card';
+      d.innerHTML=`<div class="hist-top"><div class="hist-date">${formatDate(s.date)}</div><div style="display:flex;gap:8px;align-items:center;"><span style="font-size:13px;font-weight:700;color:${net>=0?'var(--green)':'var(--red)'}">₹${net>=0?'+':''}${net.toFixed(2)}</span><span style="font-size:11px;color:var(--text2);">${s.trades.length} trades · ${s.wins}W/${s.losses}L</span></div></div><div style="font-size:10px;color:var(--text2);margin-top:4px;">${s.trades.map((t,i)=>`#${i+1} ${t.script} ₹${parseFloat(t.pnl)>=0?'+':''}${parseFloat(t.pnl).toFixed(2)} (${t.result})`).join(' · ')}</div>`;
+      th.appendChild(d);
+    });
+  }
+
+  // ENERGY
+  if(sec==='all'||sec==='energy'){
+    const eh=document.getElementById('hist-energy');eh.innerHTML='';
+    const list=ST.energy.filter(e=>matchDate(e.date)).slice().reverse();
+    if(!list.length){eh.innerHTML='<div class="empty-state">No energy logs for this filter.</div>';return;}
+    list.forEach(e=>{const avg=Math.round((+e.mental+ +e.physical+ +e.emotional+ +e.focus)/4);const col=avg>=7?'var(--green)':avg>=4?'var(--saffron)':'var(--red)';const d=document.createElement('div');d.className='hist-card';d.innerHTML=`<div class="hist-top"><div class="hist-date">${formatDate(e.date)} <span style="font-size:10px;color:var(--text3);">${e.time||''}</span></div><div style="font-size:12px;font-weight:700;color:${col};">Avg ${avg}/10</div></div><div style="font-size:11px;color:var(--text2);">🧠 Mental: ${e.mental} · 💪 Physical: ${e.physical} · 😊 Emotional: ${e.emotional} · 🎯 Focus: ${e.focus}${e.note?' · '+e.note:''}</div>`;eh.appendChild(d);});
+  }
+
+  // JOURNALS
+  if(sec==='all'||sec==='journal'){
+    const jh=document.getElementById('hist-journals');jh.innerHTML='';
+    const list=ST.journal.filter(e=>{const dateStr=e.date?e.date.split(',')[0].trim().split('/').reverse().join('-'):'';return matchDate(e.rawDate||'');}).slice().reverse();
+    // fallback: show all if no date match possible
+    const list2=ST.journal.slice().reverse();
+    if(!list2.length){jh.innerHTML='<div class="empty-state">No journal entries for this filter.</div>';return;}
+    list2.forEach(e=>{const d=document.createElement('div');d.className='hist-card';d.innerHTML=`<div class="hist-top"><div class="hist-date">${e.date}</div><span style="font-size:12px;">${e.mood}</span></div><div style="font-size:12px;color:var(--text);line-height:1.6;margin-top:4px;">${e.text}</div>${e.tag?`<div style="font-size:10px;color:var(--text3);margin-top:5px;">🏷️ ${e.tag}</div>`:''}`;jh.appendChild(d);});
+  }
+}
+
+function renderHistStats(){
+  document.getElementById('h-streak').textContent=calcStreak();
+  document.getElementById('h-days').textContent=Object.keys(ST.history).length;
+  document.getElementById('h-sessions').textContent=ST.sessions.length;
+  document.getElementById('h-journals').textContent=ST.journal.length;
+}
+
+/* ENERGY */
+let editingEnergyIdx=-1;
+function logEnergy(){ST.energy.push({date:new Date().toISOString().slice(0,10),time:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),mental:document.getElementById('e-mental').value,physical:document.getElementById('e-physical').value,emotional:document.getElementById('e-emotional').value,focus:document.getElementById('e-focus').value,note:document.getElementById('e-note').value,edited:false});document.getElementById('e-note').value='';save();renderEnergyHist();}
+function renderEnergyHist(){const box=document.getElementById('energy-hist');box.innerHTML='';if(!ST.energy.length){box.innerHTML='<div class="empty-state">No logs yet.</div>';return;}ST.energy.slice().reverse().forEach((e,ri)=>{const i=ST.energy.length-1-ri;const avg=Math.round((+e.mental+ +e.physical+ +e.emotional+ +e.focus)/4);const col=avg>=7?'var(--greenL);color:var(--green)':avg>=4?'var(--saffronL);color:var(--saffron)':'var(--redL);color:var(--red)';const d=document.createElement('div');d.className='ehist-item';d.innerHTML=`<span style="font-size:10px;color:var(--text3);font-family:'JetBrains Mono',monospace;">${e.date} ${e.time||''} ${e.edited?'<span class="badge-edited">edited</span>':''}</span><div class="ehist-vals" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><span class="ehist-v" style="background:${col.split(';')[0]};${col.split(';')[1]}">Avg ${avg}/10</span><span class="ehist-v" style="background:#e8f0fe;color:var(--blue)">🧠${e.mental}</span><span class="ehist-v" style="background:var(--greenL);color:var(--green)">💪${e.physical}</span><span class="ehist-v" style="background:var(--purpleL);color:var(--purple)">😊${e.emotional}</span><span class="ehist-v" style="background:var(--saffronL);color:var(--saffron)">🎯${e.focus}</span><button class="ehist-edit" onclick="openEnergyEdit(${i})" ${e.edited?'disabled':''}>✏️ ${e.edited?'Edited':'Edit'}</button></div>`;box.appendChild(d);});}
+function openEnergyEdit(i){editingEnergyIdx=i;const e=ST.energy[i];['mental','physical','emotional','focus'].forEach(k=>{const id='ee-'+k;document.getElementById(id).value=e[k];const vid='ee'+k[0]+'-val';if(k==='mental')document.getElementById('eem-val').textContent=e[k];else if(k==='physical')document.getElementById('eep-val').textContent=e[k];else if(k==='emotional')document.getElementById('eee-val').textContent=e[k];else document.getElementById('eef-val').textContent=e[k];});document.getElementById('ee-note').value=e.note||'';openM('energy-edit');}
+function saveEnergyEdit(){if(editingEnergyIdx<0)return;ST.energy[editingEnergyIdx]={...ST.energy[editingEnergyIdx],mental:document.getElementById('ee-mental').value,physical:document.getElementById('ee-physical').value,emotional:document.getElementById('ee-emotional').value,focus:document.getElementById('ee-focus').value,note:document.getElementById('ee-note').value,edited:true};save();closeM('energy-edit');renderEnergyHist();editingEnergyIdx=-1;}
+
+/* CHALLENGES */
+let editingChIdx=-1;
+function renderChallenges(){const l=document.getElementById('ch-list');l.innerHTML='';if(!ST.challenges.length){l.innerHTML='<div class="empty-state"><div class="empty-icon">🏆</div>No challenges yet.</div>';return;}const now=new Date();ST.challenges.forEach((ch,i)=>{const start=new Date(ch.start),end=new Date(ch.end);const total=Math.max(1,Math.round((end-start)/864e5));const elapsed=Math.max(0,Math.min(total,Math.round((now-start)/864e5)));const pct=Math.min(100,Math.round(elapsed/total*100));const status=now>end?'Completed':now>=start?'Active':'Upcoming';const bc=status==='Completed'?'b-done':status==='Active'?'b-active':'b-upcoming';const d=document.createElement('div');d.className='ch-card';d.innerHTML=`<div class="ch-hdr"><div><div class="ch-name">${ch.name} ${ch.edited?'<span class="badge-edited">edited</span>':''}</div><div class="ch-desc">${ch.desc}</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="badge ${bc}">${status}</span><button class="btn-sm btn-sm-edit" onclick="openChEdit(${i})" ${ch.edited?'disabled':''}>✏️</button><button class="btn-sm btn-sm-del" onclick="delCh(${i})">✕</button></div></div><div style="font-size:10px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:8px;">${ch.start} → ${ch.end}</div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text2);margin-bottom:4px;"><span>${elapsed} of ${total} days</span><span style="font-weight:700;color:var(--saffron);">${pct}%</span></div><div class="ch-prog-bar"><div class="ch-prog-fill" style="width:${pct}%"></div></div>`;l.appendChild(d);});}
+function openChEdit(i){editingChIdx=i;const ch=ST.challenges[i];document.getElementById('cn-name').value=ch.name;document.getElementById('cn-desc').value=ch.desc;document.getElementById('cn-start').value=ch.start;document.getElementById('cn-end').value=ch.end;document.getElementById('ch-modal-title').textContent='Edit Challenge';document.getElementById('ch-save-btn').textContent='Save Changes';openM('challenge');}
+function saveChallenge(){const ch={name:document.getElementById('cn-name').value||'Challenge',desc:document.getElementById('cn-desc').value||'',start:document.getElementById('cn-start').value||new Date().toISOString().slice(0,10),end:document.getElementById('cn-end').value||new Date().toISOString().slice(0,10),edited:editingChIdx!==-1};if(editingChIdx===-1)ST.challenges.push(ch);else ST.challenges[editingChIdx]={...ch,edited:true};save();closeM('challenge');editingChIdx=-1;document.getElementById('ch-modal-title').textContent='New Challenge';document.getElementById('ch-save-btn').textContent='Create Challenge';renderChallenges();}
+function delCh(i){ST.challenges.splice(i,1);save();renderChallenges();}
+
+/* JOURNAL */
+let editingJIdx=-1;
+function renderJournal(){const l=document.getElementById('j-entries');l.innerHTML='';if(!ST.journal.length){l.innerHTML='<div class="empty-state"><div class="empty-icon">📖</div>No entries yet. Start reflecting!</div>';return;}ST.journal.slice().reverse().forEach((e,ri)=>{const i=ST.journal.length-1-ri;const d=document.createElement('div');d.className='jentry';d.innerHTML=`<div class="jdate">${e.date} ${e.edited?'<span class="badge-edited">edited</span>':''}</div><div class="jtext">${e.text}</div><div class="jmood"><span>${e.mood}${e.tag?' · 🏷️ '+e.tag:''}</span><button class="btn-sm btn-sm-edit" onclick="openJEdit(${i})" ${e.edited?'disabled':''}>✏️ ${e.edited?'Edited':'Edit'}</button></div>`;l.appendChild(d);});}
+function openJEdit(i){editingJIdx=i;const e=ST.journal[i];document.getElementById('j-text').value=e.text;document.getElementById('j-mood').value=e.mood;document.getElementById('j-tag').value=e.tag||'';document.getElementById('j-form-title').textContent='✏️ Edit Entry';document.getElementById('j-cancel-btn').style.display='inline-block';document.getElementById('j-text').scrollIntoView({behavior:'smooth',block:'start'});}
+function cancelJEdit(){editingJIdx=-1;document.getElementById('j-text').value='';document.getElementById('j-tag').value='';document.getElementById('j-form-title').textContent='New Entry';document.getElementById('j-cancel-btn').style.display='none';}
+function saveJ(){const text=document.getElementById('j-text').value.trim();if(!text)return;const now=new Date();const entry={date:editingJIdx===-1?now.toLocaleString('en-IN'):ST.journal[editingJIdx].date,rawDate:now.toISOString().slice(0,10),text,mood:document.getElementById('j-mood').value,tag:document.getElementById('j-tag').value,edited:editingJIdx!==-1};if(editingJIdx===-1)ST.journal.push(entry);else ST.journal[editingJIdx]={...entry,edited:true};cancelJEdit();save();renderJournal();}
+
+function openM(id){document.getElementById('ov-'+id).classList.add('open');}
+function closeM(id){document.getElementById('ov-'+id).classList.remove('open');}
+
+initDate();
+</script>
